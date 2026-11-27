@@ -1,0 +1,26 @@
+{% extends 'portal/base.html' %}
+{% block title %}Оформление заявки — Водить.РФ{% endblock %}
+{% block content %}
+  <section class="auth-screen">
+    <div class="auth-heading">
+      <span class="eyebrow">Новая заявка</span>
+      <h1>Обучение вождению</h1>
+      <p>Выберите транспорт, дату старта и способ оплаты. Заявка уйдёт администратору.</p>
+    </div>
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors|striptags }}</div>{% endif %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          <div class="field-error">{{ field.errors|striptags }}</div>
+        </div>
+      {% endfor %}
+      <div class="form-actions">
+        <a class="btn btn-ghost" href="{% url 'dashboard' %}">Отмена</a>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

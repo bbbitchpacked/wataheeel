@@ -1,0 +1,121 @@
+{% extends 'portal/base.html' %}
+{% load query_tags %}
+{% block title %}Панель администратора — Водить.РФ{% endblock %}
+{% block content %}
+  <section class="admin-head">
+    <span class="eyebrow">Панель управления</span>
+    <h1>Все заявки</h1>
+    <p>Найдено {{ total_count }} заявок. Изменяйте статусы и отслеживайте обучение.</p>
+  </section>
+
+  <div class="stat-grid">
+    {% for value, label in status_choices %}
+      <div class="stat-card">
+        <span class="stat-value">{{ status_counts|get_item:value }}</span>
+        <span class="stat-label">{{ label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="get" class="filter-card">
+    <div class="form-group">
+      <label for="filter-search">Поиск</label>
+      <input type="search" name="search" id="filter-search" class="field-input" value="{{ search }}" placeholder="Логин, ФИО, e-mail или номер">
+    </div>
+    <div class="form-group">
+      <label for="filter-status">Статус</label>
+      <select name="status" id="filter-status" class="field-input">
+        <option value="">Все статусы</option>
+        {% for value, label in status_choices %}
+          <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="filter-transport">Транспорт</label>
+      <select name="transport" id="filter-transport" class="field-input">
+        <option value="">Все виды</option>
+        {% for value, label in transport_choices %}
+          <option value="{{ value }}" {% if transport == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <input type="hidden" name="dir" value="{{ direction }}">
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary btn-small">Применить</button>
+      <a class="btn btn-ghost btn-small" href="{% url 'admin_panel' %}">Сбросить</a>
+    </div>
+  </form>
+
+  {% if page_obj.object_list %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><a href="?{% query_string request sort='created_at' dir=sort_dirs.created_at page='' %}">Дата {% if sort == 'created_at' %}{% if direction == 'desc' %}↓{% else %}↑{% endif %}{% endif %}</a></th>
+            <th><a href="?{% query_string request sort='user' dir=sort_dirs.user page='' %}">Пользователь {% if sort == 'user' %}{% if direction == 'desc' %}↓{% else %}↑{% endif %}{% endif %}</a></th>
+            <th>Транспорт</th>
+            <th><a href="?{% query_string request sort='start_date' dir=sort_dirs.start_date page='' %}">Старт {% if sort == 'start_date' %}{% if direction == 'desc' %}↓{% else %}↑{% endif %}{% endif %}</a></th>
+            <th><a href="?{% query_string request sort='status' dir=sort_dirs.status page='' %}">Статус {% if sort == 'status' %}{% if direction == 'desc' %}↓{% else %}↑{% endif %}{% endif %}</a></th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for application in page_obj.object_list %}
+            <tr>
+              <td>{{ application.created_at|date:'d.m.Y H:i' }}</td>
+              <td>
+                <strong>{{ application.user.full_name }}</strong>
+                <span class="cell-sub">{{ application.user.username }} · {{ application.user.email }}</span>
+              </td>
+              <td>{{ application.get_transport_display }}<span class="cell-sub">{{ application.get_payment_display }}</span></td>
+              <td>{{ application.start_date|date:'d.m.Y' }}</td>
+              <td><span class="badge status-{{ application.status }}">{{ application.get_status_display }}</span></td>
+              <td>
+                <form method="post" class="status-form" data-status-form>
+                  {% csrf_token %}
+                  <input type="hidden" name="application_id" value="{{ application.pk }}">
+                  <select name="status" class="field-input field-compact">
+                    {% for value, label in status_choices %}
+                      <option value="{{ value }}" {% if application.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-secondary btn-tiny">Изменить</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="pagination" aria-label="Страницы заявок">
+        {% if page_obj.has_previous %}
+          <a href="?{% query_string request page=page_obj.previous_page_number %}">← Назад</a>
+        {% endif %}
+        {% for number in page_obj.paginator.page_range %}
+          <a class="{% if number == page_obj.number %}is-current{% endif %}" href="?{% query_string request page=number %}">{{ number }}</a>
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <a href="?{% query_string request page=page_obj.next_page_number %}">Вперёд →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <p>По заданным фильтрам заявок не найдено.</p>
+      <a class="btn btn-ghost" href="{% url 'admin_panel' %}">Сбросить фильтры</a>
+    </div>
+  {% endif %}
+
+  <dialog class="confirm-dialog" data-confirm-dialog>
+    <h3>Изменить статус?</h3>
+    <p data-confirm-text></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-ghost btn-small" data-confirm-cancel>Отмена</button>
+      <button type="button" class="btn btn-primary btn-small" data-confirm-ok>Подтвердить</button>
+    </div>
+  </dialog>
+{% endblock %}

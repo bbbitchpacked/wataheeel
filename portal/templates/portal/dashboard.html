@@ -1,0 +1,80 @@
+{% extends 'portal/base.html' %}
+{% load static %}
+{% block title %}Личный кабинет — Водить.РФ{% endblock %}
+{% block content %}
+  <section class="dashboard-head">
+    <div>
+      <span class="eyebrow">Личный кабинет</span>
+      <h1>Здравствуйте, {{ user.full_name|default:user.username }}!</h1>
+      <p>Здесь собраны ваши заявки и отзывы об обучении.</p>
+    </div>
+    <img class="dashboard-boat" src="{% static 'portal/img/hero.webp' %}" alt="Катер" width="120" height="120">
+  </section>
+
+  <div class="section-actions">
+    <h2>Мои заявки</h2>
+    <a class="btn btn-primary btn-small" href="{% url 'apply' %}">Новая заявка</a>
+  </div>
+
+  {% if applications %}
+    <div class="application-list">
+      {% for application in applications %}
+        <article class="application-card">
+          <div class="application-top">
+            <div>
+              <span class="application-number">Заявка №{{ application.pk }}</span>
+              <h3>{{ application.get_transport_display }}</h3>
+            </div>
+            <span class="badge status-{{ application.status }}">{{ application.get_status_display }}</span>
+          </div>
+          <dl class="application-meta">
+            <div><dt>Начало обучения</dt><dd>{{ application.start_date|date:'d.m.Y' }}</dd></div>
+            <div><dt>Оплата</dt><dd>{{ application.get_payment_display }}</dd></div>
+            <div><dt>Подана</dt><dd>{{ application.created_at|date:'d.m.Y H:i' }}</dd></div>
+          </dl>
+
+          {% if application.status == 'completed' %}
+            <div class="review-block">
+              {% if application.review %}
+                <div class="review-done">
+                  <span class="review-stars" aria-label="Оценка {{ application.review.rating }} из 5">{{ application.review.rating }}/5</span>
+                  <p>{{ application.review.text }}</p>
+                </div>
+              {% else %}
+                <form method="post" class="review-form" novalidate>
+                  {% csrf_token %}
+                  <input type="hidden" name="application_id" value="{{ application.pk }}">
+                  <p class="review-prompt">Обучение завершено. Оставьте отзыв об услуге.</p>
+                  <div class="review-grid">
+                    <div class="form-group">
+                      <label for="review-rating-{{ application.pk }}">Оценка</label>
+                      <select name="rating" id="review-rating-{{ application.pk }}" class="field-input">
+                        {% for value, label in review_form.fields.rating.choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="review-text-{{ application.pk }}">Отзыв</label>
+                      <textarea name="text" id="review-text-{{ application.pk }}" class="field-input" rows="4" placeholder="Расскажите о своём опыте обучения"></textarea>
+                      {% if review_form.errors.text %}<div class="field-error">{{ review_form.errors.text|striptags }}</div>{% endif %}
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-secondary btn-small">Отправить отзыв</button>
+                </form>
+              {% endif %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>Заявок пока нет. Оформите первую заявку на обучение.</p>
+      <a class="btn btn-primary" href="{% url 'apply' %}">Оформить заявку</a>
+    </div>
+  {% endif %}
+
+  <div class="section-actions section-actions-spaced">
+    <h2>Галерея</h2>
+  </div>
+  {% include 'portal/includes/slider.html' %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#007BFF">
+  <title>{% block title %}Водить.РФ{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portal/css/style.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span class="brand-text">Водить<span class="brand-dot">.РФ</span></span>
+      </a>
+      <nav class="topnav" aria-label="Основная навигация">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">Кабинет</a>
+          <a href="{% url 'apply' %}">Заявка</a>
+          {% if user.is_staff %}<a href="{% url 'admin_panel' %}">Админ</a>{% endif %}
+          <form action="{% url 'logout' %}" method="post" class="inline-form">{% csrf_token %}
+            <button type="submit" class="link-button">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Вход</a>
+          <a class="nav-cta" href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% if messages %}
+      <div class="toast-stack" aria-live="polite">
+        {% for message in messages %}
+          <div class="toast toast-{{ message.tags }}" data-toast>
+            <span class="toast-icon" aria-hidden="true">{% if message.tags == 'danger' %}!{% elif message.tags == 'success' %}✓{% else %}i{% endif %}</span>
+            <span class="toast-text">{{ message }}</span>
+            <button type="button" class="toast-close" aria-label="Закрыть уведомление" data-toast-close>×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Водить.РФ</span>
+      <a href="{% url 'er_diagram' %}">ER-диаграмма</a>
+    </footer>
+  </div>
+
+  <script src="{% static 'portal/js/main.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'portal/base.html' %}
+{% block title %}Вход — Водить.РФ{% endblock %}
+{% block content %}
+  <section class="auth-screen">
+    <div class="auth-heading">
+      <span class="eyebrow">Личный кабинет</span>
+      <h1>С возвращением</h1>
+      <p>Войдите, чтобы управлять заявками на обучение.</p>
+    </div>
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.non_field_errors %}
+        <div class="form-alert">{{ form.non_field_errors|striptags }}</div>
+      {% endif %}
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          <div class="field-error">{{ field.errors|striptags }}</div>
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-block">Войти</button>
+    </form>
+    <p class="auth-switch">Еще не зарегистрированы? <a href="{% url 'register' %}">Регистрация</a></p>
+  </section>
+{% endblock %}

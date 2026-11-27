@@ -1,0 +1,29 @@
+{% load static %}
+<section class="slider" data-slider aria-roledescription="карусель" aria-label="Галерея речного транспорта">
+  <div class="slides">
+    <figure class="slide is-active">
+      <img src="{% static 'portal/img/slide1.webp' %}" alt="Катер на реке" width="780" height="780">
+      <figcaption>Катер</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="{% static 'portal/img/slide2.webp' %}" alt="Круизный лайнер на воде" width="780" height="780">
+      <figcaption>Круизный лайнер</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="{% static 'portal/img/slide3.webp' %}" alt="Яхта под парусом" width="780" height="780">
+      <figcaption>Яхта</figcaption>
+    </figure>
+    <figure class="slide">
+      <img src="{% static 'portal/img/slide4.webp' %}" alt="Вид на реку и причал" width="780" height="780">
+      <figcaption>Речные маршруты</figcaption>
+    </figure>
+  </div>
+  <button type="button" class="slider-arrow slider-prev" data-slider-prev aria-label="Предыдущее изображение">‹</button>
+  <button type="button" class="slider-arrow slider-next" data-slider-next aria-label="Следующее изображение">›</button>
+  <div class="slider-dots" role="tablist" aria-label="Выбрать изображение">
+    <button type="button" class="slider-dot is-active" data-slider-dot aria-label="Изображение 1"></button>
+    <button type="button" class="slider-dot" data-slider-dot aria-label="Изображение 2"></button>
+    <button type="button" class="slider-dot" data-slider-dot aria-label="Изображение 3"></button>
+    <button type="button" class="slider-dot" data-slider-dot aria-label="Изображение 4"></button>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+{% extends 'portal/base.html' %}
+{% block title %}ER-диаграмма — Водить.РФ{% endblock %}
+{% block content %}
+  <section class="er-screen">
+    <span class="eyebrow">Проектирование</span>
+    <h1>ER-диаграмма</h1>
+    <p>Структура базы данных портала «Водить.РФ».</p>
+    <div class="er-card">
+      <pre class="mermaid">
+erDiagram
+    USERS ||--o{ APPLICATIONS : creates
+    APPLICATIONS ||--o| REVIEWS : has
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar full_name
+        date birth_date
+        varchar phone
+        boolean is_staff
+    }
+    APPLICATIONS {
+        bigint id PK
+        bigint user_id FK
+        varchar transport
+        date start_date
+        varchar payment
+        varchar status
+        datetime created_at
+        datetime updated_at
+    }
+    REVIEWS {
+        bigint id PK
+        bigint application_id FK
+        bigint user_id FK
+        smallint rating
+        text text
+        datetime created_at
+    }
+      </pre>
+    </div>
+    <div class="er-notes">
+      <h2>Связи</h2>
+      <ul>
+        <li>Пользователь создаёт много заявок; заявка принадлежит одному пользователю.</li>
+        <li>К заявке можно прикрепить не более одного отзыва.</li>
+        <li>Отзыв доступен только после статуса «Обучение завершено».</li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad: true});</script>
+{% endblock %}
