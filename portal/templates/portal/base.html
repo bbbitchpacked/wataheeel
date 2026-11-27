@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#007BFF">
   <title>{% block title %}Водить.РФ{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'portal/img/logo.png' %}">
   <link rel="stylesheet" href="{% static 'portal/css/style.css' %}">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="{% url 'home' %}">
-        <span class="brand-mark" aria-hidden="true">≈</span>
+        <img class="brand-mark" src="{% static 'portal/img/logo.png' %}" alt="" width="34" height="34">
         <span class="brand-text">Водить<span class="brand-dot">.РФ</span></span>
       </a>
       <nav class="topnav" aria-label="Основная навигация">
@@ -48,7 +49,10 @@
 
     <footer class="footer">
       <span>© 2026 Водить.РФ</span>
-      <a href="{% url 'er_diagram' %}">ER-диаграмма</a>
+      <span class="footer-right">
+        <a href="{% url 'er_diagram' %}">ER-диаграмма</a>
+        <img class="footer-social" src="{% static 'portal/img/social.png' %}" alt="ВКонтакте и Одноклассники" height="24">
+      </span>
     </footer>
   </div>
 

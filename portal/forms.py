@@ -22,6 +22,8 @@ class RegistrationForm(UserCreationForm):
         self.fields['username'].label = 'Логин'
         self.fields['password1'].label = 'Пароль'
         self.fields['password2'].label = 'Подтверждение пароля'
+        self.fields['password1'].help_text = 'Минимум 8 символов. Не используйте слишком простой пароль.'
+        self.fields['password2'].help_text = 'Повторите пароль ещё раз.'
         for field in self.fields.values():
             field.widget.attrs['class'] = 'field-input'
         self.fields['username'].widget.attrs['placeholder'] = 'Например: sailor2026'
@@ -64,8 +66,8 @@ class ApplicationForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['transport'].label = 'Вид транспорта'
         self.fields['payment'].label = 'Способ оплаты'
-        self.fields['transport'].empty_label = 'Выберите транспорт'
-        self.fields['payment'].empty_label = 'Выберите способ оплаты'
+        self.fields['transport'].choices = [('', 'Выберите транспорт')] + list(Application.TRANSPORT_CHOICES)
+        self.fields['payment'].choices = [('', 'Выберите способ оплаты')] + list(Application.PAYMENT_CHOICES)
         for field in self.fields.values():
             field.widget.attrs['class'] = 'field-input'
 

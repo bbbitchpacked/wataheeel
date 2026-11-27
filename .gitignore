@@ -3,3 +3,6 @@ __pycache__/
 db.sqlite3
 staticfiles/
 .env
+/vodit_rf/Модуль 1/
+/vodit_rf/Модуль 2/
+/vodit_rf/*.pdf
