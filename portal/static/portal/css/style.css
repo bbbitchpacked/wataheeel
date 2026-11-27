@@ -1,3 +1,19 @@
+/* =====================================================================
+   style.css — ПРОСТОЙ ДИЗАЙН ПОРТАЛА «ВОДИТЬ.РФ»
+   =====================================================================
+   Принципы этого файла (намеренно максимально просто):
+     1) плоские цвета — никаких градиентов;
+     2) у карточек, кнопок и полей — обычная рамка 1px, без теней;
+     3) радиусы маленькие (6-8px), а не «пилюли»;
+     4) нет анимаций, размытия фона (backdrop-filter) и парения кнопок;
+     5) макет остаётся «мобильным»: колонка шириной 390px (как в макете
+        Модуля 2), на широком экране — 960px по центру.
+   Имена классов НЕ менялись, поэтому шаблоны и main.js работают как раньше.
+   ===================================================================== */
+
+/* ---------- 1. ШРИФТ RUBIK (из комплекта задания) --------------------
+   @font-face подключает файл шрифта: браузер скачает TTF и будет
+   рисовать им весь текст. Четыре начертания: 300, 400, 500, 700. */
 @font-face {
   font-family: 'Rubik';
   src: url('../fonts/Rubik-Light.ttf') format('truetype');
@@ -26,21 +42,22 @@
   font-style: normal;
 }
 
+/* ---------- 2. ЦВЕТА ПРОЕКТА (палитра из методички) ------------------ */
 :root {
-  --blue: #007BFF;
-  --cyan: #4CCFE0;
-  --white: #FFFFFF;
-  --green: #28A745;
-  --gray: #6C757D;
-  --ink: #123247;
-  --muted: #7A8B99;
-  --line: #DCE8F0;
-  --soft: #F2F8FC;
-  --danger: #D64545;
+  --blue: #007BFF;     /* основной цвет кнопок и ссылок */
+  --cyan: #4CCFE0;     /* акцентный (информационные плашки) */
+  --green: #28A745;    /* успех: завершённое обучение, отправка */
+  --gray: #6C757D;     /* второстепенный текст */
+  --danger: #D64545;   /* ошибки и опасные действия */
+  --text: #1F2933;     /* основной цвет текста */
+  --line: #D5DEE6;     /* цвет рамок и линий таблиц */
+  --bg: #E9EEF2;       /* фон страницы вокруг колонки сайта */
+  --soft: #F4F7F9;     /* светло-серый фон шапок таблиц, «плиток» */
 }
 
+/* ---------- 3. БАЗОВЫЕ СТИЛИ СТРАНИЦЫ -------------------------------- */
 * {
-  box-sizing: border-box;
+  box-sizing: border-box;   /* padding не увеличивает ширину элементов */
 }
 
 html,
@@ -53,10 +70,8 @@ body {
   min-height: 100vh;
   font-family: 'Rubik', Arial, sans-serif;
   font-size: 16px;
-  font-weight: 400;
-  color: var(--ink);
-  background: linear-gradient(180deg, #E7F4FF 0%, #FFFFFF 42%);
-  -webkit-font-smoothing: antialiased;
+  color: var(--text);
+  background: var(--bg);            /* ровный серый фон, без градиента */
 }
 
 a {
@@ -82,48 +97,52 @@ p {
   margin-top: 0;
 }
 
+/* Заголовки простые: один уровень жирности, без «декора» */
 h1 {
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 h2 {
-  font-size: 24px;
-  font-weight: 500;
-  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 h3 {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
 
+/* ---------- 4. КАРКАС: КОЛОНКА 390px + ШАПКА + ПОДВАЛ -----------------
+   .app-shell — «телефонная колонка» по центру страницы. Так сайт выглядит
+   как макеты из Модуля 2 (390x844), а на компьютере просто шире. */
 .app-shell {
   width: 100%;
   max-width: 390px;
   min-height: 100vh;
   margin: 0 auto;
-  display: flex;
+  display: flex;            /* flex-column растянет main на весь остаток */
   flex-direction: column;
-  background: var(--white);
-  box-shadow: 0 12px 48px rgba(0, 123, 255, 0.1);
+  background: #FFFFFF;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
+/* Шапка прилипает к верху (sticky) — это удобно и без всяких эффектов */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 64px;
-  padding: 10px 18px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
+  min-height: 60px;
+  padding: 10px 16px;
+  background: #FFFFFF;
   border-bottom: 1px solid var(--line);
 }
 
@@ -131,7 +150,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink);
+  color: var(--text);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -141,26 +160,25 @@ h3 {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
-  object-fit: contain;
+  object-fit: contain;      /* логотип 512x512 вписывается в 32px */
 }
 
 .brand-text {
-  font-size: 18px;
-  letter-spacing: -0.3px;
+  font-size: 17px;
 }
 
 .brand-dot {
-  color: var(--blue);
+  color: var(--blue);       /* «.РФ» синим — единственный «декор» */
 }
 
 .topnav {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -168,10 +186,11 @@ h3 {
   color: var(--gray);
 }
 
+/* Кнопка «Регистрация» в меню — просто синий прямоугольник */
 .nav-cta {
-  padding: 7px 11px;
-  border-radius: 10px;
-  color: var(--white) !important;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #FFFFFF !important;
   background: var(--blue);
 }
 
@@ -184,13 +203,14 @@ h3 {
   margin: 0;
 }
 
+/* Кнопка «Выйти» выглядит как обычная ссылка в меню */
 .link-button {
   padding: 0;
   border: 0;
   color: var(--gray);
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -200,7 +220,7 @@ h3 {
 
 .main-content {
   flex: 1;
-  padding: 22px 18px 32px;
+  padding: 20px 16px 28px;
 }
 
 .footer {
@@ -208,11 +228,10 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 18px 22px;
+  padding: 14px 16px 18px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--gray);
   font-size: 12px;
-  font-weight: 300;
 }
 
 .footer-right {
@@ -221,19 +240,20 @@ h3 {
   gap: 10px;
 }
 
+/* Иконки VK и OK (одна картинка social.png) в подвале */
 .footer-social {
   width: auto;
   height: 22px;
-  border-radius: 5px;
 }
 
+/* ---------- 5. ЗАГОЛОВКИ СТРАНИЦ -------------------------------------- */
+/* .eyebrow — маленькая синяя надпись над заголовком */
 .eyebrow {
   display: inline-block;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   color: var(--blue);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -241,7 +261,7 @@ h3 {
 .dashboard-head,
 .admin-head,
 .er-screen > p {
-  color: var(--muted);
+  color: var(--gray);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -250,20 +270,23 @@ h3 {
 .dashboard-head h1,
 .admin-head h1,
 .er-screen h1 {
-  color: var(--ink);
+  color: var(--text);
+  margin-bottom: 6px;
 }
 
+/* ---------- 6. КАРТОЧКИ И ФОРМЫ ---------------------------------------
+   Все «карточки» сайта (форма, заявка, фильтр) выглядят одинаково:
+   белые, с рамкой 1px и скруглением 8px. Без теней. */
 .form-card,
 .filter-card,
 .application-card,
 .empty-state,
 .er-card,
 .er-notes {
-  padding: 18px;
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--white);
-  box-shadow: 0 8px 24px rgba(0, 123, 255, 0.06);
+  border-radius: 8px;
+  background: #FFFFFF;
 }
 
 .form-group {
@@ -272,90 +295,89 @@ h3 {
 
 .form-group label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-size: 13px;
   font-weight: 500;
 }
 
+/* Все поля ввода (им задан класс field-input в forms.py) */
 .field-input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--ink);
-  background: var(--white);
+  border-radius: 6px;
+  color: var(--text);
+  background: #FFFFFF;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+/* При фокусе рамка просто становится синей */
 .field-input:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
 }
 
 .field-hint {
   display: block;
-  margin-top: 5px;
-  color: var(--muted);
+  margin-top: 4px;
+  color: var(--gray);
   font-size: 12px;
-  font-weight: 300;
 }
 
+/* Ошибка под полем (текст красный; min-height не даёт форме «прыгать») */
 .field-error {
   min-height: 16px;
   margin-top: 4px;
   color: var(--danger);
   font-size: 12px;
-  font-weight: 300;
 }
 
 .form-alert {
   margin-bottom: 14px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
   color: var(--danger);
   background: #FFF1F1;
   font-size: 13px;
 }
 
+/* ---------- 7. КНОПКИ --------------------------------------------------
+   Плоские: сплошной цвет + белый текст. Три варианта:
+   primary (синяя), secondary (зелёная), ghost (серая). */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 18px;
+  padding: 10px 16px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
   text-align: center;
-  transition: transform 0.15s, background-color 0.2s;
 }
 
 .btn:hover {
   text-decoration: none;
-  transform: translateY(-1px);
+  opacity: 0.9;             /* простое затемнение при наведении */
 }
 
 .btn-primary {
-  color: var(--white);
-  background: linear-gradient(135deg, var(--blue), #159AEE);
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, #0069DB, var(--blue));
+  color: #FFFFFF;
+  background: var(--blue);
 }
 
 .btn-secondary {
-  color: var(--white);
-  background: linear-gradient(135deg, var(--green), #55BF6B);
+  color: #FFFFFF;
+  background: var(--green);
 }
 
 .btn-ghost {
   color: var(--gray);
   background: var(--soft);
+  border-color: var(--line);
 }
 
 .btn-block {
@@ -363,12 +385,12 @@ h3 {
 }
 
 .btn-small {
-  padding: 9px 14px;
+  padding: 8px 12px;
   font-size: 13px;
 }
 
 .btn-tiny {
-  padding: 7px 10px;
+  padding: 6px 10px;
   font-size: 12px;
   white-space: nowrap;
 }
@@ -376,22 +398,23 @@ h3 {
 .form-actions {
   display: flex;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .form-actions .btn {
   flex: 1;
 }
 
+/* ---------- 8. СТРАНИЦЫ ВХОДА И РЕГИСТРАЦИИ --------------------------- */
 .auth-screen {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .auth-switch {
   margin: 0;
   text-align: center;
-  color: var(--muted);
+  color: var(--gray);
   font-size: 13px;
 }
 
@@ -399,11 +422,13 @@ h3 {
   font-weight: 500;
 }
 
+/* ---------- 9. ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (toast) ------------------------
+   Плашки сверху экрана. Цвет зависит от типа сообщения (success/danger/info). */
 .toast-stack {
   position: fixed;
-  top: 74px;
+  top: 70px;
   left: 50%;
-  z-index: 60;
+  z-index: 50;
   width: calc(100% - 32px);
   max-width: 358px;
   display: grid;
@@ -415,11 +440,10 @@ h3 {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 11px 12px;
-  border-radius: 13px;
-  color: var(--white);
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #FFFFFF;
   background: var(--blue);
-  box-shadow: 0 12px 30px rgba(18, 50, 71, 0.22);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -434,17 +458,17 @@ h3 {
 
 .toast-info {
   background: var(--cyan);
-  color: var(--ink);
+  color: var(--text);
 }
 
 .toast-icon {
   flex: 0 0 auto;
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.25);
   font-weight: 700;
 }
 
@@ -463,18 +487,20 @@ h3 {
   line-height: 1;
 }
 
+/* ---------- 10. ЛИЧНЫЙ КАБИНЕТ ---------------------------------------- */
 .dashboard-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
+/* Фото катера (hero.webp) справа от приветствия */
 .dashboard-boat {
   flex: 0 0 auto;
-  width: 92px;
-  height: 92px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
 }
 
@@ -491,12 +517,12 @@ h3 {
 }
 
 .section-actions-spaced {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .application-list {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .application-top {
@@ -511,61 +537,68 @@ h3 {
 }
 
 .application-number {
-  color: var(--muted);
+  color: var(--gray);
   font-size: 12px;
-  font-weight: 300;
 }
 
+/* Статусы заявок: цветной текст на бледном фоне, без «пилюль» */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
+  background: var(--soft);
+  color: var(--gray);
 }
 
 .status-new {
   color: var(--blue);
+  border-color: #B8D8FF;
   background: #E8F3FF;
 }
 
 .status-training {
   color: #14879B;
+  border-color: #A8E5EF;
   background: #E3F8FC;
 }
 
 .status-completed {
   color: var(--green);
+  border-color: #B4E5C0;
   background: #E9F8ED;
 }
 
+/* Мелкие факты заявки: дата, оплата — плитками 2 в ряд */
 .application-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 16px 0 0;
+  gap: 8px;
+  margin: 14px 0 0;
 }
 
 .application-meta div {
-  padding: 9px 10px;
-  border-radius: 11px;
+  padding: 8px 10px;
+  border-radius: 6px;
   background: var(--soft);
 }
 
 .application-meta dt {
-  color: var(--muted);
+  color: var(--gray);
   font-size: 11px;
-  font-weight: 300;
 }
 
 .application-meta dd {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 13px;
   font-weight: 500;
 }
 
+/* ---------- 11. ОТЗЫВЫ ------------------------------------------------- */
 .review-block {
   margin-top: 14px;
   padding-top: 14px;
@@ -585,7 +618,7 @@ h3 {
 
 .review-done {
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--soft);
 }
 
@@ -602,32 +635,34 @@ h3 {
 
 .empty-state {
   text-align: center;
-  color: var(--muted);
+  color: var(--gray);
   font-size: 14px;
 }
 
+/* ---------- 12. СЛАЙДЕР (4 фото) ---------------------------------------
+   Простой вариант: рамка вокруг, фото одной высоты (object-fit: cover),
+   подпись внизу слева, стрелки и точки под фото. Без градиентной подложки. */
 .slider {
   position: relative;
-  overflow: hidden;
-  padding: 10px 10px 42px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--blue), var(--cyan));
-  box-shadow: 0 12px 28px rgba(0, 123, 255, 0.2);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FFFFFF;
 }
 
 .slides {
   position: relative;
-  border-radius: 16px;
   overflow: hidden;
+  border-radius: 6px;
 }
 
 .slide {
   display: none;
   position: relative;
   margin: 0;
-  animation: fade-in 0.35s ease;
 }
 
+/* Показывается только слайд с классом is-active */
 .slide.is-active {
   display: block;
 }
@@ -635,75 +670,71 @@ h3 {
 .slide img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 16px;
+  height: 220px;            /* одинаковая высота у всех фото */
+  object-fit: cover;        /* фото обрезается по краям, не искажаясь */
 }
 
+/* Подпись слайда: тёмный прямоугольник в углу фото */
 .slide figcaption {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  color: var(--white);
-  background: rgba(18, 50, 71, 0.72);
-  font-size: 13px;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: #FFFFFF;
+  background: rgba(31, 41, 51, 0.8);
+  font-size: 12px;
   font-weight: 500;
 }
 
 .slider-arrow {
   position: absolute;
-  top: calc(50% - 21px);
+  top: calc(50% - 16px);
   z-index: 3;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: var(--blue);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: #FFFFFF;
   cursor: pointer;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1;
 }
 
 .slider-prev {
-  left: 18px;
+  left: 16px;
 }
 
 .slider-next {
-  right: 18px;
+  right: 16px;
 }
 
 .slider-dots {
-  position: absolute;
-  bottom: 15px;
-  left: 0;
-  right: 0;
   display: flex;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
+  padding: 10px 0 2px;
 }
 
 .slider-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--soft);
   cursor: pointer;
 }
 
 .slider-dot.is-active {
-  width: 20px;
-  border-radius: 999px;
-  background: var(--white);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 
-.stats-grid,
+/* ---------- 13. ПАНЕЛЬ АДМИНИСТРАТОРА ---------------------------------- */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -713,9 +744,10 @@ h3 {
 
 .stat-card {
   padding: 12px 8px;
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   text-align: center;
-  background: var(--soft);
+  background: #FFFFFF;
 }
 
 .stat-value {
@@ -728,9 +760,8 @@ h3 {
 .stat-label {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--gray);
   font-size: 10px;
-  font-weight: 300;
   line-height: 1.2;
 }
 
@@ -747,10 +778,12 @@ h3 {
   flex: 1;
 }
 
+/* Таблица заявок: обычные линии между строками */
 .table-wrap {
-  overflow-x: auto;
+  overflow-x: auto;         /* горизонтальная прокрутка на узком экране */
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 8px;
+  background: #FFFFFF;
 }
 
 .data-table {
@@ -769,7 +802,7 @@ h3 {
 }
 
 .data-table th {
-  color: var(--muted);
+  color: var(--gray);
   background: var(--soft);
   font-weight: 500;
 }
@@ -785,9 +818,8 @@ h3 {
 .cell-sub {
   display: block;
   margin-top: 3px;
-  color: var(--muted);
+  color: var(--gray);
   font-size: 10px;
-  font-weight: 300;
 }
 
 .status-form {
@@ -801,6 +833,7 @@ h3 {
   font-size: 12px;
 }
 
+/* Постраничная навигация: квадратные ссылки-номера */
 .pagination {
   display: flex;
   flex-wrap: wrap;
@@ -812,35 +845,37 @@ h3 {
 .pagination a {
   min-width: 32px;
   padding: 7px 10px;
-  border-radius: 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   color: var(--gray);
-  background: var(--soft);
+  background: #FFFFFF;
   font-size: 12px;
   text-align: center;
 }
 
 .pagination a.is-current {
-  color: var(--white);
+  color: #FFFFFF;
   background: var(--blue);
+  border-color: var(--blue);
 }
 
+/* ---------- 14. ОКНО ПОДТВЕРЖДЕНИЯ (dialog) ---------------------------- */
 .confirm-dialog {
   width: calc(100% - 36px);
   max-width: 340px;
   padding: 20px;
-  border: 0;
-  border-radius: 18px;
-  color: var(--ink);
-  background: var(--white);
-  box-shadow: 0 20px 60px rgba(18, 50, 71, 0.3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: #FFFFFF;
 }
 
 .confirm-dialog::backdrop {
-  background: rgba(18, 50, 71, 0.45);
+  background: rgba(31, 41, 51, 0.4);
 }
 
 .confirm-dialog p {
-  color: var(--muted);
+  color: var(--gray);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -855,6 +890,7 @@ h3 {
   flex: 1;
 }
 
+/* ---------- 15. ER-ДИАГРАММА ------------------------------------------- */
 .er-screen {
   display: grid;
   gap: 16px;
@@ -865,17 +901,11 @@ h3 {
   padding: 12px;
 }
 
-.mermaid {
-  margin: 0;
-  min-width: 320px;
-  font-size: 12px;
-}
-
 .er-image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 4px;
 }
 
 .er-notes h2 {
@@ -885,33 +915,21 @@ h3 {
 .er-notes ul {
   margin: 0;
   padding-left: 20px;
-  color: var(--muted);
+  color: var(--gray);
   font-size: 13px;
   line-height: 1.6;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
+/* ---------- 16. ШИРОКИЙ ЭКРАН (от 700px) -------------------------------
+   Колонка становится шире (960px) — форма по центру, слайдер компактный. */
 @media (min-width: 700px) {
   .app-shell {
     max-width: 960px;
-  }
-
-  h1 {
-    font-size: 40px;
+    border: 1px solid var(--line);
   }
 
   .main-content {
-    padding: 28px 32px 40px;
+    padding: 26px 32px 36px;
   }
 
   .topbar,
@@ -928,11 +946,6 @@ h3 {
   .auth-screen {
     max-width: 460px;
     margin: 0 auto;
-  }
-
-  .dashboard-boat {
-    width: 120px;
-    height: 120px;
   }
 
   .application-meta {
